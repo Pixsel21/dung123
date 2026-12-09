@@ -16,6 +16,6 @@ public class ScoreManager : MonoBehaviour
     public void AddScore()
     {
         score++;
-        text.text = "Очки: " + score;
+        text.text = ""+ score;
     }
 }

@@ -213,7 +213,7 @@ MonoBehaviour:
   player: {fileID: 0}
   hp: 2
   Vrag: {fileID: 8498185444662853752}
-  distant: 7
+  distant: 5
   coinPrefab: {fileID: 4685093130772175033, guid: f8508fb9a6dc9ae4ea8ab6de4a290d0b, type: 3}
   speed: 1
 --- !u!95 &2505936939165397255

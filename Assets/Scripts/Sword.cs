@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Sword : MonoBehaviour
@@ -8,6 +7,9 @@ public class Sword : MonoBehaviour
     Transform player;
     [SerializeField] public int  hp = 3;
     [SerializeField] float sped = 3;
+    [SerializeField] float silaotk = 0.0001f;
+   
+
     [SerializeField] GameObject coinPrefab;
 
     void Start()
@@ -22,11 +24,13 @@ public class Sword : MonoBehaviour
 
     private void FixedUpdate()
     {
-        float distanci = Vector2.Distance(transform.position, player.position);
        
-            Vector3 target = player.position; //  создание переменной 
 
-            transform.position = Vector3.MoveTowards(
+        Vector3 target = player.position;
+      
+       
+
+        transform.position = Vector3.MoveTowards(
                 transform.position,
                 target,                              // вот это всё движение на игрока
                 sped * Time.deltaTime);
@@ -43,6 +47,10 @@ public class Sword : MonoBehaviour
             Cursor cursor = collision.gameObject.GetComponent<Cursor>(); // нанесение урона игроку
 
             cursor._hp -= 1;
+
+            cursor.knockback = (collision.transform.position - transform.position).normalized * silaotk;
+
+
         }
     }
     void Hp()

@@ -8,7 +8,17 @@ public class SpawnerBulet : MonoBehaviour
 
     void Start()
     {
-        InvokeRepeating(nameof(Spawn), 1f, interval);
+        
+        float bonus = 0f;
+        if (CurrencyManager.Instance != null)
+        {
+            bonus = CurrencyManager.Instance.bonusAttackSpeed;
+        }
+
+        
+        float finalInterval = Mathf.Max(0.5f, interval - bonus);
+
+        InvokeRepeating(nameof(Spawn), 1f, finalInterval);
     }
 
     void Spawn()

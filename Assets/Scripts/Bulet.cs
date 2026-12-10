@@ -79,16 +79,21 @@ public class Bulet : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
+       
+        int damage = 1;
+        if (CurrencyManager.Instance != null)
+            damage += CurrencyManager.Instance.bonusDamage;
+
         if (collision.gameObject.CompareTag("Enemy"))
         {
             Brag brag = collision.gameObject.GetComponent<Brag>();
-            if (brag != null) brag.hp -= 1;
+            if (brag != null) brag.hp -= damage;
 
             Sword sword = collision.gameObject.GetComponent<Sword>();
-            if (sword != null) sword.hp -= 1;
+            if (sword != null) sword.hp -= damage;
 
             Mirni mirni = collision.gameObject.GetComponent<Mirni>();
-            if (mirni != null) mirni.hp -= 1;
+            if (mirni != null) mirni.hp -= damage;
 
             Destroy(gameObject);
         }
